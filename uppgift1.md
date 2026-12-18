@@ -31,11 +31,11 @@ Min första klient var redan inställd för att kunna ansluta till NFS-servern s
 
 ### Kommandon och dess syfte:
 
-- `findmnt -t nfs,nfs4` – Kontrollera om NFS-mappen är monterad.
-- `cat /etc/fstab` – Kontrollera inställningarna för montering.
-- `id` – Kontrollera att användaren tillhör gruppen nfsusers.
-- `sudo mount /mnt/share` – Montera den delade NFS-mappen.
-- `ls -la /mnt/share` – Kontrollera den delade mappens innehåll.
+- `findmnt -t nfs,nfs4` - Kontrollera om NFS-mappen är monterad.
+- `cat /etc/fstab` - Kontrollera inställningarna för montering.
+- `id` - Kontrollera att användaren tillhör gruppen nfsusers.
+- `sudo mount /mnt/share` - Montera den delade NFS-mappen.
+- `ls -la /mnt/share` - Kontrollera den delade mappens innehåll.
 
 ### Konfiguration i /etc/exports
 
@@ -52,30 +52,30 @@ För att skapa min andra klient har jag valt att klona min redan existerande kli
 
 ### Kommandon som jag körde i PowerShell på hostdatorn:
 
-- `VBoxManage clonevm "oracle_linux_dba26_aisacsson" --name "nfs_client2" --register` – Klona klient 1 och registrera den nya maskinen.
-- `VBoxManage modifyvm "nfs_client2" --memory 2048 --cpus 2` – Tilldela 2 GB RAM och 2 virtuella processorer.
-- `VBoxManage showvminfo "nfs_client2"` – Kontrollera maskinens inställningar.
-- `VBoxManage startvm "nfs_client2"` – Starta klient 2.
+- `VBoxManage clonevm "oracle_linux_dba26_aisacsson" --name "nfs_client2" --register` - Klona klient 1 och registrera den nya maskinen.
+- `VBoxManage modifyvm "nfs_client2" --memory 2048 --cpus 2` - Tilldela 2 GB RAM och 2 virtuella processorer.
+- `VBoxManage showvminfo "nfs_client2"` - Kontrollera maskinens inställningar.
+- `VBoxManage startvm "nfs_client2"` - Starta klient 2.
 
 ### Kommandon jag körde i Linux på klient 2:
 
-- `hostname -I` – Kontrollera klientens IP-adress.
-- `sudo hostnamectl set-hostname nfs-client2` – Ändra klientens hostname.
-- `hostname` – Kontrollera att namnet har ändrats.
-- `sudo mount /mnt/share` – Montera den delade NFS-mappen.
-- `findmnt /mnt/share` – Kontrollera att monteringen lyckades.
-- `ls -la /mnt/share` – Kontrollera innehållet i den delade mappen.
+- `hostname -I` - Kontrollera klientens IP-adress.
+- `sudo hostnamectl set-hostname nfs-client2` - Ändra klientens hostname.
+- `hostname` - Kontrollera att namnet har ändrats.
+- `sudo mount /mnt/share` - Montera den delade NFS-mappen.
+- `findmnt /mnt/share` - Kontrollera att monteringen lyckades.
+- `ls -la /mnt/share` - Kontrollera innehållet i den delade mappen.
 
 ## 5. Test av fildelning
 För att kontrollera att fildelningen fungerade mellan mina olika VM skapade jag textfiler från de två klienterna samt NFS-servern. Sedan kontrollerade jag att alla filler som jag skapat var synliga på alla tre VM.
 
 Kommandon och dess syfte:
 
-- `echo "Hello from client 1" > /mnt/share/client1.txt` – Skapa en textfil från klient 1.
-- `echo "Testing file sharing from client 2" > /mnt/share/client2_test.txt` – Skapa en textfil från klient 2.
-- `echo "Hello from NFS server" > /srv/nfs/share/server.txt` – Skapa en textfil från NFS-servern.
-- `ls -l /mnt/share` – Kontrollera filerna på båda klienterna.
-- `ls -l /srv/nfs/share` – Kontrollera filerna på NFS-servern.
+- `echo "Hello from client 1" > /mnt/share/client1.txt` - Skapa en textfil från klient 1.
+- `echo "Testing file sharing from client 2" > /mnt/share/client2_test.txt` - Skapa en textfil från klient 2.
+- `echo "Hello from NFS server" > /srv/nfs/share/server.txt` - Skapa en textfil från NFS-servern.
+- `ls -l /mnt/share` - Kontrollera filerna på båda klienterna.
+- `ls -l /srv/nfs/share` - Kontrollera filerna på NFS-servern.
 
 ## 6. Resultat
 Allt detta resulterar i att de 3 olika maskinerna har tillgång till samma delade mapp, Maskinerna kan skapa, läsa och ändra filer i mappen.
