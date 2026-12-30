@@ -13,9 +13,13 @@ Jag hade även problem att ansluta via SSH till min klonade maskin, löste det g
 Det tog även lite tid att förstå hur nätverket och IP-adresserna fungerade och hur de var kopplade mellan de olika maskinerna.
 
 ## Överväganden och beslut
-Jag valde att använda mina tidigarre virtuella maskiner och klona min första klient för att spara lite tid.
+Jag valde att använda mina tidigare virtuella maskiner och klona min första klient för att spara lite tid.
 
 Jag minskade även mängden RAM och antal processer på den nya klienten och NFS-servern då maskinerna inte behövde så mycket resurser.
+
+Jag hade en idé att testa Rocky Linux 9 som Linuxdistribution till min VM skapade via Vagrant. Jag skapade dem och de fungerade korrekt,
+
+men jag valde att i efterhand byta distribution till Oracle Linux 9 eftersom det är det vi jobbat med tidigare.
 
 ## AI-användning
 Har användt LLM för stöd vid felsökning, förklarning av vissa kommandon samt diskuterat en del idéer jag haft kring Vagrant.
