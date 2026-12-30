@@ -24,13 +24,13 @@ Jag konfigurerade maskinerna i en Vagrantfile och testade sedan att servern kund
 
 Konfigurationsfil: [Vagrantfile](Vagrantfile)
 
-<img width="646" height="213" alt="vagrant" src="https://github.com/user-attachments/assets/09f158a9-8c9b-4bc6-9b7b-f0b471619007" />
+<img width="578" height="207" alt="Skärmbild 2026-12-30 153952" src="https://github.com/user-attachments/assets/f0d9ad93-d915-4b36-8476-c021c4bad21f" />
 
-Bilden visar att Vagrant har skapat tre maskiner som alla fungerar.
+Bilden visar att Vagrant har skapat tre maskiner som alla fungerar. ^
 
-<img width="1108" height="621" alt="ping" src="https://github.com/user-attachments/assets/5c44911e-037f-4dc0-84ec-ce2b65979853" />
+<img width="556" height="516" alt="Skärmbild 2026-12-30 162517" src="https://github.com/user-attachments/assets/8fe0fa2c-ce3d-4634-8294-c9850b0d7962" />
 
-Bilden visar att servern kommunicerar med båda klienterna
+Bilden visar att servern kommunicerar med båda klienterna. ^
 
 ## Dokumentation
 
