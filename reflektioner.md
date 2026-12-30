@@ -18,6 +18,4 @@ Jag valde att använda mina tidigarre virtuella maskiner och klona min första k
 Jag minskade även mängden RAM och antal processer på den nya klienten och NFS-servern då maskinerna inte behövde så mycket resurser.
 
 ## AI-användning
-Har användt LLM för stöd vid felsökning, förklarning av vissa kommandon samt rekomendation av Linuxdistributionen Rocky Linux 9
-
-När jag skulle skapa mina VM's med Vagrant.
+Har användt LLM för stöd vid felsökning, förklarning av vissa kommandon samt diskuterat en del idéer jag haft kring Vagrant.
