@@ -24,7 +24,7 @@ Jag valde Rocky Linux 9 som operativsystem eftersom det liknar Oracle Linux som 
 Konfigurationsfilen finns här: [Vagrantfile](Vagrantfile).
 
 ## 3. Skapande av virtuella maskiner
-När min Vargantfile var färdig använde jag Vagrant för att automatiskt skapa och starta mina tre vitruella maskiner. Vagrand laddade ner operativsystemet och konfigurerade maskinerna enligt inställningarna i min Vagrantfile.
+När min Vargantfile var färdig använde jag Vagrant för att automatiskt skapa och starta mina tre virtuella maskiner. Vagrant laddade ner operativsystemet och konfigurerade maskinerna enligt inställningarna i min Vagrantfile.
 
 ### Kommandon och dess syfte
 
