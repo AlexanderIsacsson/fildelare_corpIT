@@ -1,7 +1,7 @@
 # Uppgift 2 - Vagrant
 
 ## 1. Installation av Vagrant
-Jag installerade Vagrant på min hostdator där jag också har VirtualBox installerat. Med hjälp av Vagrant kan jag automatiskt skapa och konfigurera virtuella maskiner istället för att göra det manuellt i Virtualbox
+Jag installerade Vagrant på min hostdator där jag också har VirtualBox installerat. Med hjälp av Vagrant kan jag automatiskt skapa och konfigurera virtuella maskiner istället för att göra det manuellt i VirtualBox.
 
 ### Kommandon och dess syfte
 
@@ -9,9 +9,9 @@ Jag installerade Vagrant på min hostdator där jag också har VirtualBox instal
 - `vagrant --version` - Kontrollera att installationen lyckades.
 
 ## 2. Konfiguration av Vagrantfile
-Jag skapade en separat mapp på min hostdator där jag sedan skapade en Vargrantfile. I filen bestämde jag vilket operativsystem maskinerna skulle använda, hur mycket RAM och CPU de skulle få samt deras hostname samt IP-adresser.
+Jag skapade en separat mapp på min hostdator där jag sedan skapade en Vagrantfile. I filen bestämde jag vilket operativsystem maskinerna skulle använda, hur mycket RAM och CPU de skulle få samt deras hostnames och IP-adresser.
 
-Jag valde Rocky Linux 9 som operativsystem eftersom det liknar Oracle Linux som jag redan jobbat i mycket.
+Jag valde till slut Oracle Linux 9 som operativsystem eftersom det är den Linuxdistribution vi tidigare har arbetat med under utbildningen. Jag använde en färdig Vagrant-box från Oracles officiella hemsida.
 
 ### Kommandon och dess syfte
 
@@ -24,7 +24,7 @@ Jag valde Rocky Linux 9 som operativsystem eftersom det liknar Oracle Linux som 
 Konfigurationsfilen finns här: [Vagrantfile](Vagrantfile).
 
 ## 3. Skapande av virtuella maskiner
-När min Vargantfile var färdig använde jag Vagrant för att automatiskt skapa och starta mina tre virtuella maskiner. Vagrant laddade ner operativsystemet och konfigurerade maskinerna enligt inställningarna i min Vagrantfile.
+När min Vagrantfile var färdig använde jag Vagrant för att automatiskt skapa och starta mina tre virtuella maskiner. Vagrant laddade ner en färdig grundmall med Oracle Linux 9 och konfigurerade maskinerna enligt inställningarna i min Vagrantfile.
 
 ### Kommandon och dess syfte
 
@@ -32,20 +32,21 @@ När min Vargantfile var färdig använde jag Vagrant för att automatiskt skapa
 - `vagrant status` - Kontrollera att alla tre maskiner är igång.
 
 ## 4. Test av nätverkskommunikation
-För att kontrollera att närverket fungerade anslöt jag till servern via SSH. Därefter använde jag ping för att testa om servern kunde kommunicera med båda klienterna.
+För att kontrollera att nätverket fungerade på vagrant klienterna anslöt jag till vagrant servern via SSH. Jag kontrollerade även att rätt operativsystem var installerat. Därefter använde jag ping för att testa om servern kunde kommunicera med båda klienterna.
 
 ### Kommandon och dess syfte
 
 - `vagrant ssh server` - Ansluta till servern via SSH.
+- `cat /etc/os-release` - Kontrollera operativsystem och version.
 - `hostname` - Kontrollera serverns hostname.
-- `hostname -I` - Kontrollera serverns IP-adress.
+- `hostname -I` - Kontrollera serverns IP-adresser.
 - `ping -c 4 192.168.56.11` - Testa anslutningen till klient 1.
 - `ping -c 4 192.168.56.12` - Testa anslutningen till klient 2.
 - `exit` - Avsluta SSH-anslutningen.
 
-Båda klienterna svarade utan paketförlust, vilket visade att nätverkskommunikationen fungerade.
+Båda klienterna svarade med 0% packet loss, vilket visade att nätverkskommunikationen fungerade.
 
 ## 5. Resultat
-Jag lyckades skapa och starta tre virtuella maskiner med hjälp av Vagrant. Alla maskiner fungerade och servern kunde kommunicera med båda klienterna.
+Jag lyckades skapa och starta tre virtuella maskiner med Oracle Linux 9.8 med hjälp av Vagrant. Alla maskiner fungerade och servern kunde kommunicera med båda klienterna.
 
 Jag har lärt mig hur man använder Vagrant för att skapa virtuella maskiner automatiskt istället för att behöva göra det manuellt.
