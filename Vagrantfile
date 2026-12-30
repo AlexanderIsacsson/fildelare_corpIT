@@ -1,6 +1,6 @@
 Vagrant.configure("2") do |config|
-
-  config.vm.box = "generic/rocky9"
+  config.vm.box = "oraclelinux/9"
+  config.vm.box_url = "https://oracle.github.io/vagrant-projects/boxes/oraclelinux/9.json"
 
   config.vm.provider "virtualbox" do |vb|
     vb.memory = 2048
@@ -21,5 +21,4 @@ Vagrant.configure("2") do |config|
     client2.vm.hostname = "vagrant-client2"
     client2.vm.network "private_network", ip: "192.168.56.12"
   end
-
 end
